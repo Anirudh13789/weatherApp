@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atmos — Weather</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <main class="container">
+
+    <header class="header">
+      <div class="logo">ATMOS</div>
+      <div class="tagline">Real-time weather intelligence</div>
+    </header>
+
+    <section class="search-section">
+      <div class="search-wrap">
+        <input type="text" id="cityInput" placeholder="Enter a city..." autocomplete="off" spellcheck="false"/>
+        <button id="searchBtn">
+          <span class="btn-text">Search</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+      <div id="errorMsg" class="error-msg"></div>
+    </section>
+
+    <section id="weatherCard" class="weather-card hidden">
+
+      <div class="card-top">
+        <div class="city-block">
+          <h1 id="cityName" class="city-name"></h1>
+          <p id="countryName" class="country-name"></p>
+        </div>
+        <div class="main-temp-block">
+          <div id="weatherIcon" class="weather-icon-large"></div>
+          <div id="mainTemp" class="main-temp"></div>
+          <div id="weatherDesc" class="weather-desc"></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon">🌡️</div>
+          <div class="stat-label">Feels Like</div>
+          <div id="feelsLike" class="stat-value"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">↑↓</div>
+          <div class="stat-label">High / Low</div>
+          <div id="highLow" class="stat-value"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">💧</div>
+          <div class="stat-label">Humidity</div>
+          <div id="humidity" class="stat-value"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">💨</div>
+          <div class="stat-label">Wind Speed</div>
+          <div id="windSpeed" class="stat-value"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">☁️</div>
+          <div class="stat-label">Cloud Cover</div>
+          <div id="clouds" class="stat-value"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-label">Visibility</div>
+          <div id="visibility" class="stat-value"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-label">Pressure</div>
+          <div id="pressure" class="stat-value"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🌅</div>
+          <div class="stat-label">Sunrise</div>
+          <div id="sunrise" class="stat-value"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🌇</div>
+          <div class="stat-label">Sunset</div>
+          <div id="sunset" class="stat-value"></div>
+        </div>
+
+      </div>
+
+      <div class="wind-bar-wrap">
+        <div class="wind-bar-label">Wind Direction</div>
+        <div class="compass">
+          <div id="windArrow" class="wind-arrow">↑</div>
+          <div class="compass-ring">
+            <span class="cp n">N</span>
+            <span class="cp e">E</span>
+            <span class="cp s">S</span>
+            <span class="cp w">W</span>
+          </div>
+        </div>
+        <div id="windDeg" class="wind-deg-label"></div>
+      </div>
+
+    </section>
+
+    <div id="loader" class="loader hidden">
+      <div class="loader-bar"></div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
